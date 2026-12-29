@@ -58,7 +58,7 @@ const v={};keys.forEach(k=>{const t=String($(k).value);v[k]=Math.max(0,parseFloa
 v.jo=v.kap?v.tbsh/v.kap:0;$("jo").value=+v.jo.toFixed(2);
 v.jn=7;v.wm=7;v.ist=1;const jmt=String($("jm").value||"07:00"),[hh,mm]=jmt.split(":");v.jm=+hh+(+mm||0)/60;
 const sisa=v.nb?Math.max(0,v.nb-v.br)/v.nb:0,ton=Math.min(v.tbsh,v.kap*v.jb*(1-sisa)),R=v.kap?ton/v.kap:0,ns=Math.max(1,Math.round(v.ns)),uj=v.gaji/173;
-const max=Math.min(4,24-v.jo)>0?Math.min(4,24-v.jo):4,f=h=>h<=1?1.5*h:1.5+2*(h-1),base=v.jo/ns,ot=h=>Math.max(0,h-v.jn),net=h=>h-Math.floor((h+1e-9)/5),bayar=h=>net(ot(base+h))-net(ot(base)),mult=h=>f(net(ot(base+h)))-f(net(ot(base))),wp=v.wm+v.jn+v.ist,mulai=v.jm%24;let dalam=0;for(let d=-1;d<4;d++)dalam+=Math.max(0,Math.min(mulai+v.jb,wp+24*d)-Math.max(mulai,v.wm+24*d));const wl=Math.max(0,v.jb-dalam),jam=h=>{const m=Math.round(h*60)%1440;return String(Math.floor(m/60)).padStart(2,"0")+"."+String(m%60).padStart(2,"0")};
+const max=Math.min(4,24-v.jo)>0?Math.min(4,24-v.jo):4,f=h=>h<=1?1.5*h:1.5+2*(h-1),base=v.jo/ns,ot=h=>Math.max(0,h-v.jn),net=h=>h,bayar=h=>net(ot(base+h))-net(ot(base)),mult=h=>f(net(ot(base+h)))-f(net(ot(base))),wp=v.wm+v.jn+v.ist,mulai=v.jm%24;let dalam=0;for(let d=-1;d<4;d++)dalam+=Math.max(0,Math.min(mulai+v.jb,wp+24*d)-Math.max(mulai,v.wm+24*d));const wl=Math.max(0,v.jb-dalam),jam=h=>{const m=Math.round(h*60)%1440;return String(Math.floor(m/60)).padStart(2,"0")+"."+String(m%60).padStart(2,"0")};
 const days=[];for(let s=R;s>1e-9&&days.length<60;s-=max)days.push(Math.min(max,s));
 const jb=days.reduce((a,d)=>a+mult(d/ns),0),jw=f(net(wl)),lp=v.kru*ns*jb*uj,lw=v.tek*jw*uj,L=lp+lw;
 $("lr").value=+ot(base).toFixed(2);$("jt").value=+R.toFixed(2);$("jk").value=+(R/ns).toFixed(2);
